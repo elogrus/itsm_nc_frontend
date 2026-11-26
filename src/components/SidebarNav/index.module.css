@@ -1,0 +1,59 @@
+.nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  width: var(--sidebar-width);
+  padding: 32px 18px;
+  background: #fff;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: calc(44px * 0.9);
+  max-width: 100%;
+  margin: 0 0 24px;
+  object-fit: contain;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.tab:hover {
+  background: #f3f4f6;
+  color: #111827;
+  text-decoration: none;
+}
+
+.tabActive,
+.tabActive:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}

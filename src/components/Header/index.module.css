@@ -1,0 +1,54 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crumb {
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.crumb:hover {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.current {
+  color: #111827;
+}
+
+/* Text variant="heading1" даёт Poppins 36px / 700 — здесь только точечные переопределения макета. */
+.crumbText {
+  font-family: var(--font);
+  font-size: 24px;
+  font-style: normal;
+  line-height: 100%;
+  letter-spacing: 0;
+  text-align: center;
+  leading-trim: none;
+}
+
+.separator {
+  width: 14px;
+  height: 14px;
+  color: #9ca3af;
+}

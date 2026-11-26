@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'NotificationsView',
   setup() {
     return () => (
-      <section style="padding: 32px;">
+      <section>
         <Text variant="heading1">Уведомления</Text>
         <Text variant="body1">Заготовка страницы с уведомлениями.</Text>
       </section>

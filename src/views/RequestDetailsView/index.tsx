@@ -11,7 +11,7 @@ export default defineComponent({
     const requestId = computed(() => String(route.params.id ?? ''))
 
     return () => (
-      <section style="padding: 32px;">
+      <section>
         <Text variant="heading1">Заявка</Text>
         <Text variant="body1">ID заявки из URL: {requestId.value}</Text>
         <Text variant="body2">Заготовка страницы конкретной заявки.</Text>

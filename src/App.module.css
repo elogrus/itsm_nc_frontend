@@ -1,0 +1,7 @@
+.withNavbar {
+  margin-left: var(--sidebar-width);
+}
+
+.content {
+  padding: 47px;
+}

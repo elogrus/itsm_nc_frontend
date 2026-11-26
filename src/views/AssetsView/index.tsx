@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'AssetsView',
   setup() {
     return () => (
-      <section style="padding: 32px;">
+      <section>
         <Text variant="heading1">Активы</Text>
         <Text variant="body1">Заготовка страницы с активами.</Text>
       </section>

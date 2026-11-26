@@ -1,42 +1,23 @@
-import { defineComponent } from 'vue'
-import { RouterLink, RouterView } from 'vue-router'
+import Header from '@/components/Header'
+import SidebarNav from '@/components/SidebarNav'
+import { computed, defineComponent } from 'vue'
+import { RouterView, useRoute } from 'vue-router'
+import styles from './App.module.css'
 
 export default defineComponent({
   name: 'App',
   setup() {
+    const route = useRoute()
+    const showShell = computed(() => !route.meta.hideShell)
+
     return () => (
       <>
-        <header style="position: fixed; opacity: 0.5; width: 100%;">
-          <nav style="padding: 10px 20px; background-color: #696969; color: #FFFFFF; display: flex; gap: 20px;">
-            <RouterLink style="color: #FFFFFF" to="/">
-              Главная
-            </RouterLink>
-            <RouterLink style="color: #FFFFFF" to="/cmp">
-              Компоненты
-            </RouterLink>
-            <RouterLink style="color: #FFFFFF" to="/request">
-              Заявки
-            </RouterLink>
-            <RouterLink style="color: #FFFFFF" to="/request/1">
-              Заявка №1
-            </RouterLink>
-            <RouterLink style="color: #FFFFFF" to="/notifications">
-              Уведомления
-            </RouterLink>
-            <RouterLink style="color: #FFFFFF" to="/request-queue">
-              Очередь заявок
-            </RouterLink>
-            <RouterLink style="color: #FFFFFF" to="/assets">
-              Активы
-            </RouterLink>
-            <RouterLink style="color: #FFFFFF" to="/admin">
-              Администрирование
-            </RouterLink>
-          </nav>
-        </header>
-
-        <main>
-          <RouterView />
+        {showShell.value && <SidebarNav />}
+        <main class={showShell.value ? styles.withNavbar : undefined}>
+          {showShell.value && <Header />}
+          <div class={showShell.value ? styles.content : undefined}>
+            <RouterView />
+          </div>
         </main>
       </>
     )

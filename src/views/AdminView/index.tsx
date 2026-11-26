@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'AdminView',
   setup() {
     return () => (
-      <section style="padding: 32px;">
+      <section>
         <Text variant="heading1">Администрирование</Text>
         <Text variant="body1">Заготовка страницы администрирования.</Text>
       </section>

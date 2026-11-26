@@ -5,7 +5,7 @@ export default defineComponent({
   name: 'RequestQueueView',
   setup() {
     return () => (
-      <section style="padding: 32px;">
+      <section>
         <Text variant="heading1">Очередь заявок</Text>
         <Text variant="body1">Заготовка страницы очереди заявок.</Text>
       </section>

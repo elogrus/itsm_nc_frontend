@@ -29,19 +29,19 @@ const router = createRouter({
       path: '/auth',
       name: 'auth',
       component: AuthView,
-      meta: { title: 'Авторизация' },
+      meta: { title: 'Авторизация', hideShell: true },
     },
     {
       path: '/confirm',
       name: 'confirm',
       component: ConfirmView,
-      meta: { title: 'Подтверждение входа' },
+      meta: { title: 'Подтверждение входа', hideShell: true },
     },
     {
       path: '/request',
       name: 'request',
       component: RequestView,
-      meta: { title: 'Заявки' },
+      meta: { title: 'Мои заявки' },
     },
     {
       path: '/request/:id',

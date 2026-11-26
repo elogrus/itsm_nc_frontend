@@ -5,8 +5,8 @@ export default defineComponent({
   name: 'RequestView',
   setup() {
     return () => (
-      <section style="padding: 32px;">
-        <Text variant="heading1">Заявки</Text>
+      <section>
+        <Text variant="heading1">Мои заявки</Text>
         <Text variant="body1">Заготовка страницы со списком заявок.</Text>
       </section>
     )
