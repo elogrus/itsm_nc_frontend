@@ -2,7 +2,6 @@ import { defineComponent, type PropType } from 'vue'
 import styles from './index.module.css'
 
 export type NavIconName =
-  | 'home'
   | 'requests'
   | 'notifications'
   | 'queue'
@@ -22,14 +21,6 @@ export default defineComponent({
     return () => {
       const content = (() => {
         switch (props.name) {
-          case 'home':
-            return (
-              <>
-                <path d="M3 10.5 12 3l9 7.5" />
-                <path d="M5 9.5V21h14V9.5" />
-                <path d="M9 21v-6h6v6" />
-              </>
-            )
           case 'requests':
             return (
               <>

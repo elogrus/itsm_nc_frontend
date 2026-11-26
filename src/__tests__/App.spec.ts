@@ -3,23 +3,27 @@ import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import App from '../App'
-import HomeView from '@/views/HomeView'
+import RequestView from '@/views/RequestView'
 
 describe('App', () => {
-  it('renders navigation and the home page', async () => {
+  it('редиректит / на Мои заявки и не показывает страницу Главная', async () => {
     const router = createRouter({
       history: createMemoryHistory(),
-      routes: [{ path: '/', component: HomeView }],
+      routes: [
+        { path: '/', redirect: '/request' },
+        { path: '/request', component: RequestView, meta: { title: 'Мои заявки' } },
+      ],
     })
 
-    router.push('/')
+    await router.push('/')
     await router.isReady()
 
     const wrapper = mount(App, {
       global: { plugins: [router] },
     })
 
-    expect(wrapper.text()).toContain('Главная')
-    expect(wrapper.text()).toContain('Добро пожаловать в ITSM NC')
+    expect(router.currentRoute.value.path).toBe('/request')
+    expect(wrapper.text()).toContain('Мои заявки')
+    expect(wrapper.text()).not.toContain('Главная')
   })
 })

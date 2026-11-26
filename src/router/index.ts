@@ -3,7 +3,6 @@ import AssetsView from '@/views/AssetsView'
 import AuthView from '@/views/AuthView'
 import ComponentsView from '@/views/ComponentsView'
 import ConfirmView from '@/views/ConfirmView'
-import HomeView from '@/views/HomeView'
 import NotificationsView from '@/views/NotificationsView'
 import RequestDetailsView from '@/views/RequestDetailsView'
 import RequestQueueView from '@/views/RequestQueueView'
@@ -15,9 +14,7 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: HomeView,
-      meta: { title: 'Главная' },
+      redirect: '/request',
     },
     {
       path: '/cmp',

@@ -10,7 +10,6 @@ interface NavItem {
 }
 
 const items: NavItem[] = [
-  { path: '/', label: 'Главная', icon: 'home' },
   { path: '/request', label: 'Мои заявки', icon: 'requests' },
   { path: '/request-queue', label: 'Очередь заявок', icon: 'queue' },
   { path: '/notifications', label: 'Уведомления', icon: 'notifications' },
@@ -24,10 +23,8 @@ export default defineComponent({
   setup() {
     const route = useRoute()
 
-    const isActive = (path: string): boolean => {
-      if (path === '/') return route.path === '/'
-      return route.path === path || route.path.startsWith(`${path}/`)
-    }
+    const isActive = (path: string): boolean =>
+      route.path === path || route.path.startsWith(`${path}/`)
 
     return () => (
       <nav class={styles.nav} aria-label="Основная навигация">

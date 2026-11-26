@@ -30,6 +30,7 @@ ul {
 :root {
   --color-page-bg: #dbe9fc;
   --color-text: #1f2937;
+  --color-heading: #05004e;
   --color-primary: #2563eb;
   --sidebar-width: 240px;
   --radius: 6px;

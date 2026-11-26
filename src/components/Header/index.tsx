@@ -24,8 +24,6 @@ export default defineComponent({
     const route = useRoute()
 
     const crumbs = computed<Crumb[]>(() => {
-      if (route.path === '/') return [{ label: 'Главная' }]
-
       const segments = route.path.split('/').filter(Boolean)
       const result: Crumb[] = []
       let currentPath = ''
