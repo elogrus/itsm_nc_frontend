@@ -31,7 +31,15 @@ ul {
   --color-page-bg: #dbe9fc;
   --color-text: #1f2937;
   --color-heading: #05004e;
+  --color-title: #1e1e1e;
+  --color-border: #dcdcdc;
+  --color-section-border: #e0dfdc;
+  --color-input-bg: #f3f4f6;
+  --color-ink: #0d082c;
+  --color-ink-muted: #0d082c66;
+  --color-comment-bg: #f1f7ff;
   --color-primary: #2563eb;
+  --color-link: #0a69f9;
   --sidebar-width: 240px;
   --radius: 6px;
   --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
