@@ -1,7 +1,13 @@
+import AdminView from '@/views/AdminView'
+import AssetsView from '@/views/AssetsView'
 import AuthView from '@/views/AuthView'
 import ComponentsView from '@/views/ComponentsView'
 import ConfirmView from '@/views/ConfirmView'
 import HomeView from '@/views/HomeView'
+import NotificationsView from '@/views/NotificationsView'
+import RequestDetailsView from '@/views/RequestDetailsView'
+import RequestQueueView from '@/views/RequestQueueView'
+import RequestView from '@/views/RequestView'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -30,6 +36,42 @@ const router = createRouter({
       name: 'confirm',
       component: ConfirmView,
       meta: { title: 'Подтверждение входа' },
+    },
+    {
+      path: '/request',
+      name: 'request',
+      component: RequestView,
+      meta: { title: 'Заявки' },
+    },
+    {
+      path: '/request/:id',
+      name: 'request-details',
+      component: RequestDetailsView,
+      meta: { title: 'Заявка' },
+    },
+    {
+      path: '/notifications',
+      name: 'notifications',
+      component: NotificationsView,
+      meta: { title: 'Уведомления' },
+    },
+    {
+      path: '/request-queue',
+      name: 'request-queue',
+      component: RequestQueueView,
+      meta: { title: 'Очередь заявок' },
+    },
+    {
+      path: '/assets',
+      name: 'assets',
+      component: AssetsView,
+      meta: { title: 'Активы' },
+    },
+    {
+      path: '/admin',
+      name: 'admin',
+      component: AdminView,
+      meta: { title: 'Администрирование' },
     },
   ],
 })

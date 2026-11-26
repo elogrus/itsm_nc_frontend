@@ -14,6 +14,24 @@ export default defineComponent({
             <RouterLink style="color: #FFFFFF" to="/cmp">
               Компоненты
             </RouterLink>
+            <RouterLink style="color: #FFFFFF" to="/request">
+              Заявки
+            </RouterLink>
+            <RouterLink style="color: #FFFFFF" to="/request/1">
+              Заявка №1
+            </RouterLink>
+            <RouterLink style="color: #FFFFFF" to="/notifications">
+              Уведомления
+            </RouterLink>
+            <RouterLink style="color: #FFFFFF" to="/request-queue">
+              Очередь заявок
+            </RouterLink>
+            <RouterLink style="color: #FFFFFF" to="/assets">
+              Активы
+            </RouterLink>
+            <RouterLink style="color: #FFFFFF" to="/admin">
+              Администрирование
+            </RouterLink>
           </nav>
         </header>
 
