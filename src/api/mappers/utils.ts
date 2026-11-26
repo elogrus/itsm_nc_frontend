@@ -32,6 +32,11 @@ export const asNullableDate = (value: unknown): Date | null => {
 
 export const asDate = (value: unknown): Date => asNullableDate(value) ?? new Date(0)
 
+export const asJsonObject = (value: unknown): Record<string, unknown> =>
+  value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {}
+
 /** Безопасный lookup для enum-полей. */
 export const mapEnum = <T extends string>(
   dictionary: Record<string, T>,

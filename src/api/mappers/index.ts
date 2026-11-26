@@ -1,6 +1,4 @@
-export * from './admin'
-export * from './assets'
 export * from './auth'
 export * from './common'
-export * from './notifications'
 export * from './requests'
+export * from './settings'

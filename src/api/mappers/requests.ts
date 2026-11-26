@@ -1,73 +1,86 @@
 import type {
-  QueueItemDto,
-  QueueItemModel,
+  AssignableUserDto,
+  AssignableUserModel,
+  CommentDto,
+  CommentModel,
+  CommentsDto,
+  CreateRequestResponseDto,
+  CreateRequestResult,
   RequestDto,
+  RequestFormDto,
+  RequestFormFieldDto,
+  RequestFormModel,
   RequestModel,
-  RequestPriority,
-  RequestPriorityDto,
-  RequestStatus,
-  RequestStatusDto,
+  TransitionDto,
+  TransitionModel,
+  TransitionsDto,
 } from '@/api/types'
+import { mapPage } from './common'
 import {
-  asDate,
-  asId,
+  asArray,
+  asBoolean,
+  asJsonObject,
   asNullableDate,
-  asNullableId,
   asNullableString,
-  asNumber,
   asString,
-  mapEnum,
 } from './utils'
 
-const STATUS_MAP: Record<string, RequestStatus> = {
-  NEW: 'new',
-  IN_PROGRESS: 'inProgress',
-  ON_HOLD: 'onHold',
-  RESOLVED: 'resolved',
-  CLOSED: 'closed',
-}
-
-const PRIORITY_MAP: Record<string, RequestPriority> = {
-  LOW: 'low',
-  MEDIUM: 'medium',
-  HIGH: 'high',
-  CRITICAL: 'critical',
-}
-
-const STATUS_TO_DTO: Record<RequestStatus, RequestStatusDto> = {
-  new: 'NEW',
-  inProgress: 'IN_PROGRESS',
-  onHold: 'ON_HOLD',
-  resolved: 'RESOLVED',
-  closed: 'CLOSED',
-}
-
-const PRIORITY_TO_DTO: Record<RequestPriority, RequestPriorityDto> = {
-  low: 'LOW',
-  medium: 'MEDIUM',
-  high: 'HIGH',
-  critical: 'CRITICAL',
-}
-
-export const toRequestStatusDto = (status: RequestStatus): RequestStatusDto => STATUS_TO_DTO[status]
-
-export const toRequestPriorityDto = (priority: RequestPriority): RequestPriorityDto =>
-  PRIORITY_TO_DTO[priority]
-
 export const mapRequest = (dto: RequestDto): RequestModel => ({
-  id: asId(dto.id),
-  title: asString(dto.title),
-  description: asNullableString(dto.description) ?? '',
-  status: mapEnum(STATUS_MAP, dto.status, 'new'),
-  priority: mapEnum(PRIORITY_MAP, dto.priority, 'medium'),
-  authorId: asId(dto.author_id),
-  assigneeId: asNullableId(dto.assignee_id),
-  createdAt: asDate(dto.created_at),
-  updatedAt: asDate(dto.updated_at),
+  id: asString(dto.issueKey),
+  issueId: asString(dto.issueId ?? dto.issueKey),
+  title: asString(dto.summary),
+  type: asString(dto.requestType?.name),
+  status: asString(dto.status),
+  assignee: asNullableString(dto.assignee?.name),
+  createdAt: asNullableDate(dto.createdDate),
+  updatedAt: asNullableDate(dto.updatedDate),
+  fields: asJsonObject(dto.requestFieldValues),
 })
 
-export const mapQueueItem = (dto: QueueItemDto): QueueItemModel => ({
-  ...mapRequest(dto),
-  position: asNumber(dto.queue_position),
-  slaDeadline: asNullableDate(dto.sla_due_at),
+export const mapCreateRequestResult = (dto: CreateRequestResponseDto): CreateRequestResult => ({
+  issueKey: asString(dto.issueKey),
 })
+
+export const mapRequestForm = (dto: RequestFormDto): RequestFormModel => ({
+  fields: asArray<RequestFormFieldDto>(dto.values).map((field) => ({
+    id: asString(field.fieldId),
+    name: asString(field.name),
+    required: asBoolean(field.required),
+    type: asString(field.type),
+    options: asArray<{ id: string; value: string }>(field.availableValues).map((option) => ({
+      id: asString(option.id),
+      value: asString(option.value),
+    })),
+  })),
+})
+
+export const mapAssignableUser = (dto: AssignableUserDto): AssignableUserModel => ({
+  name: asString(dto.name),
+  displayName: asString(dto.displayName ?? dto.name),
+  active: asBoolean(dto.active, true),
+})
+
+export const mapTransition = (dto: TransitionDto): TransitionModel => ({
+  id: asString(dto.id),
+  name: asString(dto.name),
+  toId: asNullableString(dto.to?.id),
+  toName: asNullableString(dto.to?.name),
+  fields: asJsonObject(dto.fields),
+})
+
+export const mapTransitions = (dto: TransitionsDto): TransitionModel[] =>
+  asArray<TransitionDto>(dto.transitions).map(mapTransition)
+
+export const mapComment = (dto: CommentDto): CommentModel => ({
+  id: asString(dto.id),
+  body: asString(dto.body),
+  isPublic: asBoolean(dto.public),
+  createdAt: asNullableDate(dto.created),
+  author: asNullableString(dto.author?.name),
+})
+
+export const mapComments = (dto: CommentsDto) => {
+  const values = asArray<CommentDto>(dto.values)
+  const source = values.length ? values : asArray<CommentDto>(dto.comments)
+  return mapPage({ ...dto, values: source }, mapComment)
+}

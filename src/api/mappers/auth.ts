@@ -1,20 +1,29 @@
-import type { AuthUserModel, LoginDto, SessionModel, UserRole } from '@/api/types'
-import { asId, asNumber, asString, mapEnum } from './utils'
+import type {
+  BackendUserDto,
+  BackendUserModel,
+  DeskRoleDto,
+  DeskUserDto,
+  DeskUserModel,
+} from '@/api/types'
+import { asArray, asNullableString, asString, mapEnum } from './utils'
 
-const ROLE_MAP: Record<string, UserRole> = {
-  ADMIN: 'admin',
-  OPERATOR: 'operator',
-  USER: 'user',
+const DESK_ROLE_MAP: Record<string, DeskRoleDto> = {
+  customer: 'customer',
+  support: 'support',
+  'support-lead': 'support-lead',
+  admin: 'admin',
 }
 
-export const mapSession = (dto: LoginDto): SessionModel => ({
-  accessToken: asString(dto.access_token),
-  tokenType: asString(dto.token_type, 'Bearer'),
-  expiresAt: new Date(Date.now() + asNumber(dto.expires_in) * 1000),
-  user: {
-    id: asId(dto.user?.id),
-    login: asString(dto.user?.login),
-    displayName: asString(dto.user?.display_name),
-    role: mapEnum(ROLE_MAP, dto.user?.role, 'user'),
-  } satisfies AuthUserModel,
+export const mapBackendUser = (dto: BackendUserDto): BackendUserModel => ({
+  subject: asString(dto.subject),
+  userName: asNullableString(dto.userName),
+  roles: asArray<string>(dto.roles),
+  teamSlug: asNullableString(dto.teamSlug),
+})
+
+export const mapDeskUser = (dto: DeskUserDto): DeskUserModel => ({
+  username: asString(dto.username),
+  role: mapEnum(DESK_ROLE_MAP, dto.role, 'customer'),
+  roleName: asString(dto.roleName),
+  teamId: asString(dto.teamId),
 })

@@ -1,15 +1,20 @@
-/** Требуется только для типизации. Полезно, если бекенд отдаёт массив вместо объекта. */
-export interface PaginationDto<T> {
-  items: T[]
-  total: number
-  page: number
-  per_page: number
+/** Схемы ответов в Swagger Service Desk пустые, поэтому типы ниже сверены с документацией стенда. */
+export interface PageDto<T> {
+  values: T[]
+  size: number
+  start: number
+  limit: number
+  isLastPage: boolean
+  _links?: { next?: string }
 }
 
-/** Уже в доменном виде — то, что получают компоненты. */
-export interface Paginated<T> {
+export interface Page<T> {
   items: T[]
-  total: number
-  page: number
-  perPage: number
+  size: number
+  start: number
+  limit: number
+  isLastPage: boolean
+  nextLink?: string
 }
+
+export type JsonObject = Record<string, unknown>

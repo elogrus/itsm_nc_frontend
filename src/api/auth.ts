@@ -1,17 +1,9 @@
 import { http } from './client'
-import { mapSession } from './mappers'
-import type { ConfirmLoginPayload, LoginDto, LoginPayload, SessionModel } from './types'
+import { mapBackendUser } from './mappers'
+import type { BackendUserDto, BackendUserModel } from './types'
 
-export const login = async (payload: LoginPayload): Promise<SessionModel> => {
-  const dto = await http.post<LoginDto>('/auth/login', {
-    login: payload.login,
-    password: payload.password,
-  })
-
-  return mapSession(dto)
-}
-
-export const confirmLogin = async (payload: ConfirmLoginPayload): Promise<SessionModel> => {
-  const dto = await http.post<LoginDto>('/auth/confirm', { code: payload.code })
-  return mapSession(dto)
+/** GET /api/auth/me собственного backend команды. */
+export const getCurrentUser = async (): Promise<BackendUserModel> => {
+  const dto = await http.get<BackendUserDto>('/auth/me')
+  return mapBackendUser(dto)
 }

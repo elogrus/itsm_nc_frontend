@@ -1,12 +1,14 @@
-import type { Paginated, PaginationDto } from '@/api/types'
-import { asArray, asNumber } from './utils'
+import type { Page, PageDto } from '@/api/types'
+import { asArray, asBoolean, asNumber, asString } from './utils'
 
-export const mapPaginated = <TDto, TModel>(
-  dto: PaginationDto<TDto>,
+export const mapPage = <TDto, TModel>(
+  dto: PageDto<TDto>,
   mapItem: (item: TDto) => TModel,
-): Paginated<TModel> => ({
-  items: asArray<TDto>(dto.items).map(mapItem),
-  total: asNumber(dto.total),
-  page: asNumber(dto.page, 1),
-  perPage: asNumber(dto.per_page, 20),
+): Page<TModel> => ({
+  items: asArray<TDto>(dto.values).map(mapItem),
+  size: asNumber(dto.size),
+  start: asNumber(dto.start),
+  limit: asNumber(dto.limit, 25),
+  isLastPage: asBoolean(dto.isLastPage),
+  nextLink: asString(dto._links?.next) || undefined,
 })

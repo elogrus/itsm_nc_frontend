@@ -17,4 +17,13 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    proxy: {
+      '/desk-api': {
+        target: 'https://desk.makar-star.space',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/desk-api/, ''),
+      },
+    },
+  },
 })
