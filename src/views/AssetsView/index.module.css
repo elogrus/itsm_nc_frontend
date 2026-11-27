@@ -1,0 +1,142 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filterButton {
+  padding: 13px 23px;
+  border: 1px solid #d0d5dd;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--color-title);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.filterButton.active {
+  border-color: var(--color-notification-icon);
+  background: var(--color-notification-icon);
+  color: #fff;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  width: max-content;
+  min-width: 940px;
+  max-width: 100%;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 27px;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.icon {
+  display: inline-flex;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--color-notification-icon);
+  color: #fff;
+}
+
+.icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.info {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: 350px;
+  max-width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  color: var(--color-title);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+}
+
+.id {
+  color: #6b7280;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+}
+
+.divider {
+  width: 1px;
+  /* Уже есть gap 20px, добавляем 12px — итого 32px от линии до контента. */
+  margin: 0 12px;
+  flex: 0 0 1px;
+  align-self: stretch;
+  background: var(--color-section-border);
+}
+
+.column {
+  display: flex;
+  min-width: 130px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.caption {
+  color: #6b7280;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+}
+
+.date {
+  color: var(--color-title);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+}
+
+.loadingMore {
+  margin-top: 20px;
+  color: #6b7280;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+}
+
+.infiniteSentinel {
+  height: 1px;
+}

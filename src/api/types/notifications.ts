@@ -14,3 +14,18 @@ export interface NotificationModel {
   read: boolean
   createdAt: Date
 }
+
+export interface GetNotificationsParams {
+  filter?: 'all' | 'unread'
+  start?: number
+  limit?: number
+}
+
+export interface NotificationPage {
+  items: NotificationModel[]
+  /** Количество после применения фильтра — используется для hasMore. */
+  filteredTotal: number
+  /** Количество всех уведомлений — используется в счётчике кнопки. */
+  total: number
+  unreadCount: number
+}

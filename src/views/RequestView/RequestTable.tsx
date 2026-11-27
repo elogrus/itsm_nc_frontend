@@ -46,7 +46,7 @@ export default defineComponent({
     }
 
     const renderSkeletonRows = () =>
-      Array.from({ length: 6 }, (_, index) => (
+      Array.from({ length: 10 }, (_, index) => (
         <div class={styles.tableRow} role="row" key={`skeleton-${index}`}>
           <div class={styles.cell} role="cell">
             <Skeleton width={44} height={20} />

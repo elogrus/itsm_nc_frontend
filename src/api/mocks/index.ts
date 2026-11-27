@@ -1,12 +1,18 @@
-import { mapComments, mapNotification, mapPage, mapRequest } from '@/api/mappers'
+import { mapAsset, mapComments, mapNotification, mapPage, mapRequest } from '@/api/mappers'
 import type {
+  AssetDto,
+  AssetPage,
   CommentDto,
   CommentModel,
+  GetAssetsParams,
+  GetNotificationsParams,
+  GetRequestsParams,
   NotificationDto,
-  NotificationModel,
+  NotificationPage,
   Page,
   RequestDto,
   RequestModel,
+  RequestStats,
 } from '@/api/types'
 
 /** Искусственная задержка, чтобы моковые запросы вели себя как реальные. */
@@ -216,11 +222,131 @@ const notificationDtos: NotificationDto[] = [
   },
 ]
 
+const assetDtos: AssetDto[] = [
+  {
+    id: 'AST-1001',
+    name: 'Ноутбук Lenovo ThinkPad T14',
+    category: 'equipment',
+    status: 'В работе',
+    issuedAt: '2026-03-12T10:00:00',
+  },
+  {
+    id: 'AST-1002',
+    name: 'Монитор Dell UltraSharp',
+    category: 'equipment',
+    status: 'На проверке',
+    issuedAt: '2026-05-20T10:00:00',
+  },
+  {
+    id: 'AST-1003',
+    name: 'Системный блок HP',
+    category: 'equipment',
+    status: 'В работе',
+    issuedAt: '2026-01-15T10:00:00',
+  },
+  {
+    id: 'AST-1004',
+    name: 'Принтер HP LaserJet',
+    category: 'equipment',
+    status: 'Закрыта',
+    issuedAt: '2025-11-02T10:00:00',
+  },
+  {
+    id: 'AST-2001',
+    name: 'Лицензия Microsoft Office',
+    category: 'software',
+    status: 'В работе',
+    issuedAt: '2026-02-01T10:00:00',
+  },
+  {
+    id: 'AST-2002',
+    name: '1С:Предприятие 8',
+    category: 'software',
+    status: 'На проверке',
+    issuedAt: '2026-04-18T10:00:00',
+  },
+  {
+    id: 'AST-2003',
+    name: 'AutoCAD',
+    category: 'software',
+    status: 'В работе',
+    issuedAt: '2026-06-10T10:00:00',
+  },
+  {
+    id: 'AST-2004',
+    name: 'Антивирус Kaspersky',
+    category: 'software',
+    status: 'Закрыта',
+    issuedAt: '2025-12-05T10:00:00',
+  },
+  {
+    id: 'AST-3001',
+    name: 'SIM-карта МТС',
+    category: 'other',
+    status: 'В работе',
+    issuedAt: '2026-07-01T10:00:00',
+  },
+  {
+    id: 'AST-3002',
+    name: 'Ключ доступа',
+    category: 'other',
+    status: 'На проверке',
+    issuedAt: '2026-07-14T10:00:00',
+  },
+  {
+    id: 'AST-3003',
+    name: 'Комплект кабелей',
+    category: 'other',
+    status: 'Закрыта',
+    issuedAt: '2026-08-02T10:00:00',
+  },
+  {
+    id: 'AST-3004',
+    name: 'Настольная лампа',
+    category: 'other',
+    status: 'В работе',
+    issuedAt: '2026-09-09T10:00:00',
+  },
+]
+
 const pageMeta = { size: requestDtos.length, start: 0, limit: 25, isLastPage: true }
 
-export const getMockRequests = async (): Promise<Page<RequestModel>> => {
+export const getMockRequests = async (
+  params: GetRequestsParams = {},
+): Promise<Page<RequestModel>> => {
   await delay()
-  return mapPage({ ...pageMeta, values: requestDtos }, mapRequest)
+
+  const { start = 0, limit = 10, search } = params
+  const query = search?.trim().toLocaleLowerCase('ru-RU')
+  const filtered = query
+    ? requestDtos.filter(
+        (dto) =>
+          dto.issueKey.toLocaleLowerCase('ru-RU').includes(query) ||
+          dto.summary.toLocaleLowerCase('ru-RU').includes(query),
+      )
+    : requestDtos
+
+  return mapPage(
+    {
+      ...pageMeta,
+      values: filtered.slice(start, start + limit),
+      size: filtered.length,
+      start,
+      limit,
+      isLastPage: start + limit >= filtered.length,
+    },
+    mapRequest,
+  )
+}
+
+export const getMockRequestStats = async (): Promise<RequestStats> => {
+  await delay()
+  return {
+    total: requestDtos.length,
+    inProgress: requestDtos.filter((dto) => dto.status === 'В работе').length,
+    review: requestDtos.filter((dto) => dto.status === 'На проверке').length,
+    closed: requestDtos.filter((dto) => dto.status === 'Закрыта').length,
+  }
 }
 
 export const getMockRequest = async (key: string): Promise<RequestModel> => {
@@ -242,7 +368,42 @@ export const getMockComments = async (key: string): Promise<Page<CommentModel>> 
   })
 }
 
-export const getMockNotifications = async (): Promise<NotificationModel[]> => {
+export const getMockNotifications = async (
+  params: GetNotificationsParams = {},
+): Promise<NotificationPage> => {
   await delay()
-  return notificationDtos.map(mapNotification)
+
+  const { filter = 'all', start = 0, limit = 10 } = params
+  const filtered =
+    filter === 'unread'
+      ? notificationDtos.filter((dto) => !dto.read)
+      : notificationDtos
+
+  return {
+    items: filtered.slice(start, start + limit).map(mapNotification),
+    filteredTotal: filtered.length,
+    total: notificationDtos.length,
+    unreadCount: notificationDtos.filter((dto) => !dto.read).length,
+  }
+}
+
+export const getMockAssets = async (params: GetAssetsParams = {}): Promise<AssetPage> => {
+  await delay()
+
+  const { category = 'all', start = 0, limit = 10 } = params
+  const filtered =
+    category === 'all'
+      ? assetDtos
+      : assetDtos.filter((asset) => asset.category === category)
+
+  return {
+    items: filtered.slice(start, start + limit).map(mapAsset),
+    filteredTotal: filtered.length,
+    total: assetDtos.length,
+    counts: {
+      equipment: assetDtos.filter((asset) => asset.category === 'equipment').length,
+      software: assetDtos.filter((asset) => asset.category === 'software').length,
+      other: assetDtos.filter((asset) => asset.category === 'other').length,
+    },
+  }
 }

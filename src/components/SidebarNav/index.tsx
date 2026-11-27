@@ -13,8 +13,6 @@ const items: NavItem[] = [
   { path: '/request', label: 'Мои заявки', icon: 'requests' },
   { path: '/notifications', label: 'Уведомления', icon: 'notifications' },
   { path: '/assets', label: 'Активы', icon: 'assets' },
-  { path: '/admin', label: 'Администрирование', icon: 'admin' },
-  { path: '/cmp', label: 'Компоненты', icon: 'components' },
 ]
 
 export default defineComponent({

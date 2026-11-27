@@ -1,11 +1,12 @@
-import { getMockRequests } from '@/api/mocks'
+import { getMockRequestStats, getMockRequests } from '@/api/mocks'
 import type { RequestModel } from '@/api/types'
-import { REQUEST_STATUS } from '@/ui-kit/Badge'
+import { useDebounce } from '@/composables/useDebounce'
+import { useInfiniteScroll } from '@/composables/useInfiniteScroll'
 import Input from '@/ui-kit/Input'
 import Island from '@/ui-kit/Island'
 import Skeleton from '@/ui-kit/Skeleton'
 import { formatDate } from '@/utils/format'
-import { useQuery } from '@tanstack/vue-query'
+import { keepPreviousData, useQuery } from '@tanstack/vue-query'
 import { computed, defineComponent, ref } from 'vue'
 import RequestTable, { type RequestRow } from './RequestTable'
 import StatIcon, { type StatIconName } from './StatIcon'
@@ -20,6 +21,8 @@ interface Stat {
   tone: StatTone
 }
 
+const PAGE_SIZE = 10
+const SEARCH_DEBOUNCE_MS = 350
 const statTones: StatTone[] = ['blue', 'amber', 'violet', 'green']
 
 const fieldText = (value: unknown): string => (typeof value === 'string' ? value : '')
@@ -37,52 +40,75 @@ const toRow = (request: RequestModel): RequestRow => ({
 export default defineComponent({
   name: 'RequestView',
   setup() {
-    const search = ref('')
-    const requestsQuery = useQuery({ queryKey: ['requests'], queryFn: getMockRequests })
+    // Поле ввода реагирует сразу, а запрос уходит только после паузы в наборе.
+    const searchInput = ref('')
+    const search = useDebounce(searchInput, SEARCH_DEBOUNCE_MS)
+    const limit = ref(PAGE_SIZE)
+
+    const requestsQuery = useQuery({
+      queryKey: computed(() => ['requests', search.value.trim(), limit.value] as const),
+      queryFn: () =>
+        getMockRequests({
+          start: 0,
+          limit: limit.value,
+          search: search.value.trim() || undefined,
+        }),
+      placeholderData: keepPreviousData,
+    })
+
+    const statsQuery = useQuery({ queryKey: ['request-stats'], queryFn: getMockRequestStats })
 
     const requests = computed(() => requestsQuery.data.value?.items ?? [])
+    const hasMore = computed(() => limit.value < (requestsQuery.data.value?.size ?? 0))
 
     const stats = computed<Stat[]>(() => {
-      const items = requests.value
+      const data = statsQuery.data.value
       return [
-        { label: 'Всего заявок', value: items.length, icon: 'all', tone: 'blue' },
+        { label: 'Всего заявок', value: data?.total ?? 0, icon: 'all', tone: 'blue' },
         {
           label: 'В работе',
-          value: items.filter((item) => item.status === REQUEST_STATUS.IN_PROGRESS).length,
+          value: data?.inProgress ?? 0,
           icon: 'inProgress',
           tone: 'amber',
         },
         {
           label: 'На проверке',
-          value: items.filter((item) => item.status === REQUEST_STATUS.REVIEW).length,
+          value: data?.review ?? 0,
           icon: 'review',
           tone: 'violet',
         },
         {
           label: 'Закрыты',
-          value: items.filter((item) => item.status === REQUEST_STATUS.CLOSED).length,
+          value: data?.closed ?? 0,
           icon: 'closed',
           tone: 'green',
         },
       ]
     })
 
-    const rows = computed<RequestRow[]>(() => {
-      const query = search.value.trim().toLocaleLowerCase('ru-RU')
-      return requests.value
-        .filter(
-          (request) =>
-            !query ||
-            request.id.toLocaleLowerCase('ru-RU').includes(query) ||
-            request.title.toLocaleLowerCase('ru-RU').includes(query),
-        )
-        .map(toRow)
+    const rows = computed<RequestRow[]>(() => requests.value.map(toRow))
+
+    const loadMore = (): void => {
+      limit.value += PAGE_SIZE
+    }
+
+    // Лимит не сбрасываем при поиске: возврат к пустому запросу сразу покажет
+    // уже загруженные заявки, как и при переключении фильтров на других страницах.
+    const { sentinel } = useInfiniteScroll({
+      key: () => `${search.value.trim()}-${limit.value}`,
+      canLoadMore: () => hasMore.value,
+      loading: () => requestsQuery.isFetching.value,
+      loadMore,
     })
+
+    const isInitialLoading = computed(
+      () => requestsQuery.isPending.value || statsQuery.isPending.value,
+    )
 
     return () => (
       <section>
-        <div class={styles.stats} aria-busy={requestsQuery.isPending.value}>
-          {requestsQuery.isPending.value
+        <div class={styles.stats} aria-busy={isInitialLoading.value}>
+          {isInitialLoading.value
             ? statTones.map((tone) => (
                 <Island key={tone} class={`${styles.card} ${styles[tone]}`}>
                   <Skeleton circle width={72} height={72} />
@@ -128,15 +154,20 @@ export default defineComponent({
             <Input
               class={styles.searchField}
               placeholder="Поиск"
-              modelValue={search.value}
+              modelValue={searchInput.value}
               onUpdate:modelValue={(value: string) => {
-                search.value = value
+                searchInput.value = value
               }}
             />
           </div>
         </div>
 
         <RequestTable rows={rows.value} loading={requestsQuery.isPending.value} />
+
+        {requestsQuery.isFetching.value && !requestsQuery.isPending.value && (
+          <div class={styles.loadingMore}>Загружаем…</div>
+        )}
+        <div ref={sentinel} class={styles.infiniteSentinel} aria-hidden="true" />
       </section>
     )
   },

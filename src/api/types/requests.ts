@@ -7,6 +7,15 @@ export interface GetRequestsParams {
   start?: number
   limit?: number
   requestStatus?: RequestStatusFilterDto
+  /** Только для мокового запроса: фильтр по номеру или теме. */
+  search?: string
+}
+
+export interface RequestStats {
+  total: number
+  inProgress: number
+  review: number
+  closed: number
 }
 
 export interface RequestUserDto {
