@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import { QueryClient, VueQueryPlugin } from '@tanstack/vue-query'
 
 import App from '../App'
 import RequestView from '@/views/RequestView'
@@ -18,8 +19,12 @@ describe('App', () => {
     await router.push('/')
     await router.isReady()
 
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false } },
+    })
+
     const wrapper = mount(App, {
-      global: { plugins: [router] },
+      global: { plugins: [router, [VueQueryPlugin, { queryClient }]] },
     })
 
     expect(router.currentRoute.value.path).toBe('/request')

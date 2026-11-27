@@ -1,6 +1,9 @@
-import Button from '@/ui-kit/Button/Button'
+import Badge from '@/ui-kit/Badge'
 import Island from '@/ui-kit/Island'
+import Priority from '@/ui-kit/Priority'
+import Skeleton from '@/ui-kit/Skeleton'
 import { defineComponent } from 'vue'
+import { useRouter } from 'vue-router'
 import styles from './index.module.css'
 
 const columns = [
@@ -13,8 +16,8 @@ const columns = [
   { key: 'empty', label: '' },
 ] as const
 
-interface Row {
-  number: string
+export interface RequestRow {
+  id: string
   subject: string
   type: string
   status: string
@@ -23,93 +26,53 @@ interface Row {
   sla: string
 }
 
-const rows: Row[] = [
-  {
-    number: 'А-123',
-    subject: 'Не работает принтер',
-    type: 'Инцидент',
-    status: 'В работе',
-    priority: 'Высокая',
-    created: '01.01.2026',
-    sla: '02:15:40',
-  },
-  {
-    number: 'А-124',
-    subject: 'Доступ к VPN',
-    type: 'Запрос',
-    status: 'На проверке',
-    priority: 'Средняя',
-    created: '02.01.2026',
-    sla: '05:40:12',
-  },
-  {
-    number: 'А-125',
-    subject: 'Не открывается почта',
-    type: 'Инцидент',
-    status: 'Новая',
-    priority: 'Высокая',
-    created: '03.01.2026',
-    sla: '01:12:05',
-  },
-  {
-    number: 'А-126',
-    subject: 'Замена монитора',
-    type: 'Запрос',
-    status: 'В работе',
-    priority: 'Низкая',
-    created: '05.01.2026',
-    sla: '12:30:00',
-  },
-  {
-    number: 'А-127',
-    subject: 'Сбой подключения к 1С',
-    type: 'Инцидент',
-    status: 'Решена',
-    priority: 'Критическая',
-    created: '06.01.2026',
-    sla: '00:45:18',
-  },
-  {
-    number: 'А-128',
-    subject: 'Установка ПО для отдела',
-    type: 'Запрос',
-    status: 'На проверке',
-    priority: 'Средняя',
-    created: '08.01.2026',
-    sla: '08:20:44',
-  },
-  {
-    number: 'А-129',
-    subject: 'Потеря доступа к SharePoint',
-    type: 'Инцидент',
-    status: 'Закрыта',
-    priority: 'Высокая',
-    created: '10.01.2026',
-    sla: '03:05:30',
-  },
-  {
-    number: 'А-130',
-    subject: 'Перенастройка телефона',
-    type: 'Запрос',
-    status: 'В работе',
-    priority: 'Низкая',
-    created: '12.01.2026',
-    sla: '18:10:00',
-  },
-  {
-    number: 'А-131',
-    subject: 'Медленная работа сети',
-    type: 'Инцидент',
-    status: 'Новая',
-    priority: 'Критическая',
-    created: '15.01.2026',
-    sla: '00:30:00',
-  },
-]
-
 export default defineComponent({
   name: 'RequestTable',
-  setup() {
+  props: {
+    rows: {
+      type: Array as () => RequestRow[],
+      required: true,
+    },
+    loading: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  setup(props) {
+    const router = useRouter()
+
+    const openRequest = (id: string): void => {
+      void router.push(`/request/${encodeURIComponent(id)}`)
+    }
+
+    const renderSkeletonRows = () =>
+      Array.from({ length: 6 }, (_, index) => (
+        <div class={styles.tableRow} role="row" key={`skeleton-${index}`}>
+          <div class={styles.cell} role="cell">
+            <Skeleton width={44} height={20} />
+          </div>
+          <div class={styles.cell} role="cell">
+            <Skeleton class={styles.subject} width={190} height={20} />
+            <Skeleton class={styles.rowType} width={90} height={14} />
+          </div>
+          <div class={styles.cell} role="cell">
+            <Skeleton width={104} height={38} radius={8} />
+          </div>
+          <div class={styles.cell} role="cell">
+            <Skeleton width={78} height={20} />
+          </div>
+          <div class={styles.cell} role="cell">
+            <Skeleton width={92} height={20} />
+          </div>
+          <div class={styles.cell} role="cell">
+            <Skeleton width={70} height={20} />
+          </div>
+          <div class={`${styles.cell} ${styles.actionCell}`} role="cell">
+            <Skeleton width="100%" height={36} radius={6} />
+          </div>
+        </div>
+      ))
+
     return () => (
       <Island class={styles.tableIsland}>
         <div class={styles.table} role="table">
@@ -121,34 +84,42 @@ export default defineComponent({
             ))}
           </div>
 
-          {rows.map((row) => (
-            <div key={row.number} class={styles.tableRow} role="row">
-              <div class={styles.cell} role="cell">
-                {row.number}
+          {props.loading ? (
+            renderSkeletonRows()
+          ) : (
+            props.rows.map((row) => (
+              <div key={row.id} class={styles.tableRow} role="row">
+                <div class={styles.cell} role="cell">
+                  {row.id}
+                </div>
+                <div class={styles.cell} role="cell">
+                  <span class={styles.subject}>{row.subject}</span>
+                  <span class={styles.rowType}>{row.type}</span>
+                </div>
+                <div class={styles.cell} role="cell">
+                  <Badge status={row.status} />
+                </div>
+                <div class={styles.cell} role="cell">
+                  <Priority value={row.priority} />
+                </div>
+                <div class={styles.cell} role="cell">
+                  {row.created}
+                </div>
+                <div class={styles.cell} role="cell">
+                  {row.sla}
+                </div>
+                <div class={`${styles.cell} ${styles.actionCell}`} role="cell">
+                  <button
+                    type="button"
+                    class={styles.openButton}
+                    onClick={() => openRequest(row.id)}
+                  >
+                    Открыть
+                  </button>
+                </div>
               </div>
-              <div class={styles.cell} role="cell">
-                <span class={styles.subject}>{row.subject}</span>
-                <span class={styles.rowType}>{row.type}</span>
-              </div>
-              <div class={styles.cell} role="cell">
-                {row.status}
-              </div>
-              <div class={styles.cell} role="cell">
-                {row.priority}
-              </div>
-              <div class={styles.cell} role="cell">
-                {row.created}
-              </div>
-              <div class={styles.cell} role="cell">
-                {row.sla}
-              </div>
-              <div class={`${styles.cell} ${styles.actionCell}`} role="cell">
-                <Button variant="secondary" class={styles.openButton}>
-                  Открыть
-                </Button>
-              </div>
-            </div>
-          ))}
+            ))
+          )}
         </div>
       </Island>
     )

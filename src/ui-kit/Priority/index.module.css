@@ -1,0 +1,19 @@
+.priority {
+  font-family: var(--font);
+}
+
+.high {
+  color: #d4474a;
+}
+
+.medium {
+  color: #e8920b;
+}
+
+.low {
+  color: #295299;
+}
+
+.default {
+  color: inherit;
+}

@@ -295,3 +295,24 @@
   font-family: 'Poppins', sans-serif;
   font-size: 14px;
 }
+
+.skeletonSubject {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.skeletonText {
+  margin-top: 12px;
+}
+
+.skeletonDate {
+  margin-top: 8px;
+  margin-left: auto;
+}
+
+.skeletonPanelTitle {
+  margin: 0 auto;
+}

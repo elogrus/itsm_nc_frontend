@@ -1,0 +1,46 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: 1px solid var(--badge-color);
+  border-radius: 8px;
+  background: var(--badge-bg);
+  color: var(--badge-color);
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0;
+  leading-trim: none;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--badge-color);
+}
+
+.inProgress {
+  --badge-color: #06c8bb;
+  --badge-bg: #dcfaf8;
+}
+
+.review {
+  --badge-color: #e8920b;
+  --badge-bg: #fff5d9;
+}
+
+.closed {
+  --badge-color: #f55b92;
+  --badge-bg: #ffe0eb;
+}
+
+.neutral {
+  --badge-color: #6b7280;
+  --badge-bg: #f3f4f6;
+}
