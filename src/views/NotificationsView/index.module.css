@@ -1,0 +1,105 @@
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.filterButton {
+  padding: 13px 23px;
+  border: 1px solid #d0d5dd;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--color-title);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 15px 27px;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.iconCircle {
+  align-self: center;
+  display: inline-flex;
+  width: 60px;
+  height: 60px;
+  flex: 0 0 60px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-notification-icon);
+  color: #fff;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title {
+  color: var(--color-title);
+  font-family: 'Cabin', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+}
+
+.unreadDot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border-radius: 50%;
+  background: var(--color-unread);
+}
+
+.description {
+  color: #344054;
+  font-family: 'Cabin', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+}
+
+.date {
+  color: #6b7280;
+  font-family: 'Cabin', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  leading-trim: none;
+  line-height: 100%;
+  letter-spacing: 0;
+}

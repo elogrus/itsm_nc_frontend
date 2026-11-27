@@ -38,6 +38,8 @@ ul {
   --color-ink: #0d082c;
   --color-ink-muted: #0d082c66;
   --color-comment-bg: #f1f7ff;
+  --color-notification-icon: #4886ec;
+  --color-unread: #e8920b;
   --color-primary: #2563eb;
   --color-link: #0a69f9;
   --sidebar-width: 240px;

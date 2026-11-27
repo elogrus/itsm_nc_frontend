@@ -11,7 +11,6 @@ interface NavItem {
 
 const items: NavItem[] = [
   { path: '/request', label: 'Мои заявки', icon: 'requests' },
-  { path: '/request-queue', label: 'Очередь заявок', icon: 'queue' },
   { path: '/notifications', label: 'Уведомления', icon: 'notifications' },
   { path: '/assets', label: 'Активы', icon: 'assets' },
   { path: '/admin', label: 'Администрирование', icon: 'admin' },
