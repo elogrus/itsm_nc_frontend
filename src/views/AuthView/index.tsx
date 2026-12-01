@@ -28,7 +28,7 @@ export default defineComponent({
       <div class={styles.wrapper}>
         <Island class={styles.island}>
           <section class={styles.left}>
-            <img class={styles.logo} src="/assets/logo.png" alt="ITSM NC" />
+            <img class={styles.logo} src={`${import.meta.env.BASE_URL}assets/logo.png`} alt="ITSM NC" />
 
             <div class={styles.intro}>
               <Text variant="heading1">Управление IT-сервисами</Text>

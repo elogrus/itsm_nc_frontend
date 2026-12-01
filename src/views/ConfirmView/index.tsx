@@ -30,7 +30,7 @@ export default defineComponent({
     return () => (
       <div class={styles.wrapper}>
         <Island class={styles.island}>
-          <img class={styles.logo} src="/assets/logo.png" alt="ITSM NC" />
+          <img class={styles.logo} src={`${import.meta.env.BASE_URL}assets/logo.png`} alt="ITSM NC" />
 
           <div class={styles.intro}>
             <Text variant="heading2" as="h2" class={styles.title}>

@@ -25,7 +25,7 @@ export default defineComponent({
 
     return () => (
       <nav class={styles.nav} aria-label="Основная навигация">
-        <img class={styles.logo} src="/assets/logo.png" alt="ITSM NC" />
+        <img class={styles.logo} src={`${import.meta.env.BASE_URL}assets/logo.png`} alt="ITSM NC" />
 
         <div class={styles.tabs}>
           {items.map((item) => {
