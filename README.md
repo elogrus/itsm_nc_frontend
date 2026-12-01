@@ -52,3 +52,19 @@ npm run test:unit
 ```sh
 npm run lint
 ```
+
+## GitHub Pages
+
+При пуше в `main` workflow [.github/workflows/deploy.yml](.github/workflows/deploy.yml) собирает приложение и публикует его в GitHub Pages. В настройках репозитория (**Settings → Pages → Build and deployment**) источник должен быть **GitHub Actions**.
+
+Сайт доступен по адресу `https://<owner>.github.io/<repository>/`. Для этого при сборке задаётся `VITE_BASE_PATH=/<repository>/`: Vite использует его как `base`, а роутер берёт `import.meta.env.BASE_URL`. Локально `npm run dev` продолжает работать из корня.
+
+Pages не умеет перенаправлять вложенные пути на `index.html`, поэтому автомат дополнительно кладёт `dist/404.html` — копию `index.html`. Прямые ссылки вида `/request/123` открываются через него, а роутер затем показывает нужную страницу.
+
+Поскольку на Pages нет dev-прокси, при сборке задаются абсолютные адреса API:
+
+- `VITE_API_BASE_URL=https://itsm-nc-backend.onrender.com/api`
+- `VITE_DESK_API_BASE_URL=https://desk.makar-star.space`
+
+Локально можно переопределить их в `.env.local` (см. [src/api/README.md](src/api/README.md)).
+

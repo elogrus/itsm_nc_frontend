@@ -5,8 +5,13 @@ import vue from '@vitejs/plugin-vue'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
+// GitHub Pages раздаёт проект по пути /<имя репозитория>/, а не из корня домена.
+// Локально base остаётся '/', поэтому dev-сервер и redirect URI не меняются.
+const base = process.env.VITE_BASE_PATH || '/'
+
 // https://vite.dev/config/
 export default defineConfig({
+  base,
   plugins: [
     vue(),
     vueJsx(),
